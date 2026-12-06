@@ -1,0 +1,194 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b1018;
+  color: #e8edf5;
+  font-family: Arial, sans-serif;
+}
+
+.dashboard {
+  min-height: 100vh;
+  padding: 30px;
+}
+
+header {
+  margin-bottom: 25px;
+}
+
+header h1 {
+  letter-spacing: 3px;
+}
+
+header p {
+  color: #8b9aad;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+}
+
+.hand-view,
+.controls {
+  background: #151e2b;
+  border: 1px solid #28374a;
+  border-radius: 14px;
+}
+
+.hand-view {
+  height: 600px;
+}
+
+.controls {
+  padding: 22px;
+}
+
+.sensor {
+  margin: 25px 0;
+}
+
+.sensor label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.sensor span {
+  color: #42d6a4;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #42d6a4;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  background: #26364a;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #36516e;
+}
+
+@media (max-width: 800px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== RESPONSIVE LAYOUT FIX ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.dashboard {
+  width: 100%;
+  max-width: 100vw;
+  min-width: 0;
+  padding: clamp(14px, 2vw, 30px);
+  overflow-x: clip;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 310px);
+  gap: clamp(12px, 1.5vw, 20px);
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  align-items: start;
+}
+
+.hand-view {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  height: clamp(420px, 68vh, 680px);
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.hand-view canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.controls {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: clamp(14px, 1.5vw, 22px);
+}
+
+/* Laptop and smaller screens */
+@media (max-width: 1050px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 14px;
+  }
+
+  .hand-view {
+    height: 580px;
+  }
+}
+
+/* Smaller laptops and tablets */
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hand-view {
+    height: 55vh;
+    min-height: 360px;
+  }
+
+  .controls {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+  .dashboard {
+    padding: 12px;
+  }
+
+  .hand-view {
+    height: 430px;
+    min-height: 360px;
+  }
+
+  .controls {
+    padding: 16px;
+  }
+
+  header h1 {
+    font-size: 23px;
+    letter-spacing: 1px;
+  }
+}
